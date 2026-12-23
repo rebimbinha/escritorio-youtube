@@ -2,7 +2,7 @@
 import { existsSync } from "node:fs";
 import { delimiter, join } from "node:path";
 import { IAS } from "./ias.mjs";
-import { instalar, situacao } from "./instalar.mjs";
+import { instalar, situacao, temPeca } from "./instalar.mjs";
 import { temOuvido } from "./voz.mjs";
 const noCaminho = (n) =>
   (process.env.PATH || "")
@@ -32,6 +32,30 @@ export const FERRAMENTAS = [
     faz: "Desenha tudo que se mexe na tela.",
     site: "https://hyperframes.heygen.com",
     tem: () => noCaminho("hyperframes"),
+  },
+  {
+    id: "oficina",
+    nome: "OpenCV",
+    papel: "O olho da equipe",
+    faz: "Dá movimento às imagens e passa o marca-texto. Vem com o Python.",
+    site: "https://opencv.org",
+    tem: () => ["cv2", "numpy", "scipy", "PIL"].every((p) => temPeca("Lib", "site-packages", p)),
+  },
+  {
+    id: "capas",
+    nome: "PhotoCraft",
+    papel: "O ateliê das capas",
+    faz: "Monta a capa em camadas, para você poder mudar depois.",
+    site: "https://getartcraft.com/apps/photocraft",
+    tem: () => existsSync(join(pf, "PhotoCraft", "photocraft.exe")),
+  },
+  {
+    id: "sons",
+    nome: "earshot",
+    papel: "A caixa de sons",
+    faz: "Cria os efeitos de som do vídeo a partir de uma descrição.",
+    site: "https://github.com/Leonxlnx/earshot",
+    tem: () => temPeca("Scripts", "earshot.exe"),
   },
   {
     id: "conversor",

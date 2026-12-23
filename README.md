@@ -70,7 +70,7 @@ O código está todo aberto aqui, para qualquer pessoa conferir. Estas são as r
 - **Fica no seu computador.** O escritório só atende a sua própria máquina. Ninguém de fora entra.
 - **Nunca pede senha.** Você entra na sua conta pela janela da própria IA.
 - **Nada roda sem o seu clique.** Se um trabalho gasta do seu plano, a tela avisa antes.
-- **Só instala o que está na lista,** e só quando você manda. Os programas vêm do instalador da Microsoft, do npm ou do site oficial.
+- **Só instala o que está na lista,** e só quando você manda. Os programas vêm do instalador da Microsoft, das lojas oficiais do Node e do Python ou da página de quem fez.
 - **Nunca publica nem apaga.** O vídeo final só sai pelas suas mãos, e a sua gravação ganha uma cópia guardada.
 - **Sua voz no microfone vira texto aí mesmo,** e o som é apagado em seguida.
 - **Seus vídeos não sobem para o GitHub.** Eles ficam na pasta `meu-canal/`, que o Git ignora.
@@ -88,9 +88,12 @@ O que você precisa saber:
 | [Claude Code](https://claude.com/claude-code), [Codex](https://developers.openai.com/codex/cli) ou [Antigravity](https://antigravity.google) | Pensa, pesquisa e comanda o resto. Basta um |
 | [FilmCraft](https://getartcraft.com/apps/filmcraft) | A mesa de edição |
 | [HyperFrames](https://hyperframes.heygen.com) | As letras animadas |
+| [OpenCV](https://opencv.org), com Python | Câmera com perspectiva, marca-texto e boca do personagem |
+| [PhotoCraft](https://getartcraft.com/apps/photocraft) | As capas, em camadas |
+| [earshot](https://github.com/Leonxlnx/earshot) | Cria os efeitos de som |
 | [FFmpeg](https://ffmpeg.org) | Mede, corta e converte vídeo e som |
-| [yt-dlp](https://github.com/yt-dlp/yt-dlp) | Acha os canais de que você gosta |
 | [Whisper.cpp](https://github.com/ggml-org/whisper.cpp) | Transforma fala em texto, no seu computador |
+| [yt-dlp](https://github.com/yt-dlp/yt-dlp) | Acha os canais de que você gosta |
 | [Audacity](https://www.audacityteam.org) | Grava a sua voz (opcional) |
 
 O escritório é grátis, e os programas também. Só a IA tem plano, direto com a empresa dela. Para mudar de IA, abra **Mais > Trocar a IA**.

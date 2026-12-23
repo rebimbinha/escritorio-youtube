@@ -47,5 +47,8 @@ Achou erro, conserte, faça a prévia de novo e meça de novo. Medição de pré
 - **FFmpeg**: corta, junta, converte e faz a prévia.
 - **yt-dlp**: busca material público. Sem cookies e sem login.
 - **Whisper**: transcreve a voz, neste computador.
+- **OpenCV**: câmera com perspectiva, marca-texto e boca do personagem, com `ferramentas/python/Scripts/python.exe fluxo/oficina.py --help`. Para outra conta de imagem, escreva um script na pasta do vídeo e use o mesmo Python.
+- **PhotoCraft**: as capas, em camadas. Pela linha de comando, `"C:/Program Files/PhotoCraft/photocraft-cli.exe" --help`.
+- **earshot**: efeitos de som. `ferramentas/python/Scripts/earshot.exe make "a soft whoosh" -o som.wav`. O pedido é em inglês.
 
 Falta alguma? Diga qual e para que serve. Não instale sozinho.

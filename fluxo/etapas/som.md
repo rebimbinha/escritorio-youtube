@@ -7,4 +7,5 @@
 2. Efeito marca uma coisa que se vê: corte forte, letra entrando, virada. Poucos e curtos.
 3. Mude a música quando a história muda. Silêncio também é efeito.
 4. Só use som que a pessoa possa usar. Anote nome, autor, link e licença no `som.md`.
-5. Rode `node fluxo/olhar.mjs <vídeo> som` e olhe todas as folhas. É a última conferência antes de a pessoa assistir.
+5. Faltou um efeito? Crie com o earshot.
+6. Rode `node fluxo/olhar.mjs <vídeo> som` e olhe todas as folhas. É a última conferência antes de a pessoa assistir.

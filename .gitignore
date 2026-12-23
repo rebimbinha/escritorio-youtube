@@ -6,6 +6,8 @@ teste-interno/
 teste-automatico/
 
 node_modules/
+ferramentas/python/
+__pycache__/
 *.log
 .DS_Store
 Thumbs.db

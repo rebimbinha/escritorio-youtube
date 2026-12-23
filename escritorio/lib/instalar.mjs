@@ -1,5 +1,6 @@
 // Instala os programas que faltam. Só roda com o clique da pessoa, um por vez, e só o que está nesta lista.
 // Quase tudo vem pelo winget, o instalador da Microsoft que já existe no Windows. O Whisper não está lá: vem do site oficial, com a impressão digital conferida.
+// O OpenCV e o earshot são peças do Python: ficam só na pasta ferramentas/python/, sem mexer em outro Python do computador.
 import { execFile } from "node:child_process";
 import { createHash } from "node:crypto";
 import { createWriteStream, existsSync, mkdirSync, renameSync, rmSync } from "node:fs";
@@ -7,7 +8,7 @@ import { homedir } from "node:os";
 import { delimiter, dirname, join } from "node:path";
 import { Readable } from "node:stream";
 import { pipeline } from "node:stream/promises";
-import { erro } from "./base.mjs";
+import { PROJETO, erro } from "./base.mjs";
 import { ouvidoEm } from "./voz.mjs";
 
 const loja = (id) => ({ loja: id });
@@ -20,6 +21,12 @@ export const RECEITAS = {
   busca: loja("yt-dlp.yt-dlp"),
   gravador: loja("Audacity.Audacity"),
   animacao: { npm: "hyperframes" },
+  capas: loja("ArtCraft.PhotoCraft"),
+  oficina: { python: ["opencv-python-headless", "numpy", "scipy", "pillow"] },
+  // a versão é fixa: sempre o mesmo código, o que nós usamos
+  sons: {
+    python: ["https://github.com/Leonxlnx/earshot/archive/7a7f7c5c70d4a763a1eca4b3666af7c77e313f97.zip"],
+  },
   ouvido: { whisper: true },
 };
 const WHISPER = {
@@ -74,14 +81,40 @@ async function lerCaminhos() {
 
 async function daLoja(id) {
   const r = await rodar("winget.exe", argsDaLoja(id));
-  if (r.codigo === "ENOENT")
-    throw erro("Este Windows não tem o instalador da Microsoft. Baixe você mesmo.");
+  if (r.codigo === "ENOENT") throw erro("Este Windows não tem o instalador da Microsoft. Baixe você mesmo.");
   return r;
 }
 async function doNpm(nome) {
   const npm = join(dirname(process.execPath), "node_modules", "npm", "bin", "npm-cli.js");
   if (!existsSync(npm)) throw erro("Não achei o npm, que vem junto com o Node. Instale o Node de novo.");
   return rodar(process.execPath, [npm, "install", "--global", nome]);
+}
+
+/** O Python da equipe: uma cópia só do escritório. */
+export const CASA_PYTHON = join(PROJETO, "ferramentas", "python");
+const PYTHON = join(CASA_PYTHON, "Scripts", "python.exe");
+export const temPeca = (...caminho) => existsSync(PYTHON) && existsSync(join(CASA_PYTHON, ...caminho));
+const pythonDoWindows = () =>
+  ["Python313", "Python312"]
+    .flatMap((v) => [
+      join(process.env.LOCALAPPDATA || "", "Programs", "Python", v, "python.exe"),
+      join(process.env.ProgramFiles || "C:\\Program Files", v, "python.exe"),
+    ])
+    .find(existsSync);
+async function doPython(pecas, andar) {
+  if (!existsSync(PYTHON)) {
+    let base = pythonDoWindows();
+    if (!base) {
+      andar("Python");
+      await daLoja("Python.Python.3.13");
+      base = pythonDoWindows();
+    }
+    if (!base) throw erro("Não consegui instalar o Python. Tente de novo ou baixe você mesmo.");
+    const r = await rodar(base, ["-m", "venv", CASA_PYTHON]);
+    if (r.falhou) throw erro("Não consegui preparar a pasta do Python.");
+  }
+  andar("instalando");
+  return rodar(PYTHON, ["-m", "pip", "install", "--disable-pip-version-check", "--no-input", ...pecas]);
 }
 
 export async function baixar({ url, sha256 }, destino, andar = () => {}) {
@@ -150,6 +183,7 @@ export function instalar(id, tem) {
     try {
       if (receita.loja) a.log = (await daLoja(receita.loja)).texto;
       else if (receita.npm) a.log = (await doNpm(receita.npm)).texto;
+      else if (receita.python) a.log = (await doPython(receita.python, (f) => (a.fase = f))).texto;
       else await doWhisper((f) => (a.fase = f));
       await lerCaminhos();
       if (!tem()) throw erro("Não deu certo. Tente de novo ou baixe você mesmo.");
