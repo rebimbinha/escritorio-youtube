@@ -95,7 +95,7 @@ export const PERGUNTAS = [
   ],
   [
     "Quanto custa?",
-    "O escritório é grátis. A IA que trabalha nele usa a sua conta e o seu plano, direto com a empresa dela. Cada trabalho avisa antes quando gasta. No ensaio, nada é gasto.",
+    "O escritório é grátis. A IA que trabalha nele usa a sua conta e o seu plano, direto com a empresa dela. Cada trabalho avisa antes quando gasta.",
     "custa custo preco pagar gratis plano gasta dinheiro",
   ],
   [

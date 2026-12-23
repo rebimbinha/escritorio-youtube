@@ -9,8 +9,8 @@
     "node": ">=20"
   },
   "scripts": {
-    "start": "node escritorio/servidor.mjs --ensaio --abrir",
-    "de-verdade": "node escritorio/servidor.mjs --abrir",
-    "test": "node --test testes/regras.test.mjs testes/provas.test.mjs testes/ias.test.mjs testes/servidor.test.mjs"
+    "start": "node escritorio/servidor.mjs --abrir",
+    "ensaio": "node escritorio/servidor.mjs --ensaio --abrir",
+    "test": "node --test testes/regras.test.mjs testes/provas.test.mjs testes/ias.test.mjs testes/instalar.test.mjs testes/servidor.test.mjs"
   }
 }

@@ -5,6 +5,7 @@ import { GENTE, api, el, recado, toca } from "../comum.js";
 import { dizer, liberar } from "./pecas.js";
 import { calmo } from "../mapa/palco.js";
 import { naEquipe } from "./mestre.js";
+import { listaDeProgramas } from "../paineis/programas.js";
 export function ensaioFala() {
   return agora.ensaio
     ? "No ensaio eu só finjo instalar. Nada muda no seu computador."
@@ -16,6 +17,12 @@ export const esquecerFerramentas = () => {
   ferr = null; // a lista muda com a IA escolhida
 };
 export function ferramentas() {
+  if (!agora.ensaio)
+    return [
+      txt("São os programas que a equipe usa. Você não precisa aprender nenhum deles agora."),
+      listaDeProgramas(),
+      txt("Pode seguir enquanto instala. A lista fica guardada no menu Mais.", "nota"),
+    ];
   const ul = el("ul", { class: "caixas-de-ferramenta" }),
     bt = el("button", { type: "button", class: "forte" }, "Preparar tudo"),
     pinta = () => {
@@ -30,7 +37,7 @@ export function ferramentas() {
           ),
         ),
       );
-      bt.hidden = !agora.ensaio || ferr.every((f) => f.tem);
+      bt.hidden = ferr.every((f) => f.tem);
       liberar();
     };
   if (ferr) queueMicrotask(pinta);
@@ -63,12 +70,7 @@ export function ferramentas() {
     txt("São os programas que a equipe usa. Você não precisa aprender nenhum deles agora."),
     ul,
     bt,
-    txt(
-      agora.ensaio
-        ? "Na versão de verdade, cada um vem do site oficial e eu peço o seu ok antes de instalar."
-        : "Se faltar algum, instale pelo site oficial dele e abra o escritório de novo.",
-      "nota",
-    ),
+    txt("Na versão de verdade, cada um vem do site oficial e eu peço o seu ok antes de instalar.", "nota"),
   ];
 }
 export const elenco = () =>

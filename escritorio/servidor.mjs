@@ -87,7 +87,10 @@ const LEITURAS = {
   },
   "/api/perfil": () => ({ perfil: lerPerfil(), refs: lerRefs().filter((r) => !r.fora), ensaio: ENSAIO }),
   "/api/ideias": (q) => ({ treino: TREINO, ideias: ideias(q.get("tema")) }),
-  "/api/ferramentas": () => ({ itens: conferir(ENSAIO, iaAtual()) }),
+  "/api/ferramentas": async (q) => ({
+    itens: conferir(ENSAIO, iaAtual()),
+    login: await login(q.get("conta") === "de-novo"),
+  }),
   "/api/ias": () => ias(),
   "/api/radar": () => lerRadar(),
   "/api/canal": async () => {

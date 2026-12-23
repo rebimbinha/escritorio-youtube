@@ -4,16 +4,16 @@ Obrigado por querer melhorar o escritório! Quem usa isto pode nunca ter editado
 
 ## Rodar e testar
 
+Esta parte é para quem mexe no código. Para usar o escritório, basta abrir o `ABRIR-ESCRITORIO.bat`.
+
 Só precisa do Node.js 20 ou mais novo. O projeto não usa nenhum pacote.
 
 ```
-npm start      # abre o ensaio, em http://127.0.0.1:4830
-npm test       # roda os testes
+npm run ensaio   # abre o ensaio
+npm test         # roda os testes
 ```
 
-O ensaio usa um executor falso e guarda tudo em `ensaio/`. Desenvolva nele: não gasta nada. Os testes também não chamam IA nenhuma.
-
-Para o trabalho de verdade, use `npm run de-verdade`.
+O ensaio é só para quem mexe no código: usa um executor falso e guarda tudo em `ensaio/`. Desenvolva nele, porque não gasta nada. Os testes também não chamam IA nenhuma.
 
 ## Onde fica cada coisa
 
@@ -23,6 +23,7 @@ Para o trabalho de verdade, use `npm run de-verdade`.
 | `escritorio/lib/acoes.mjs` | O que a página pode pedir |
 | `escritorio/lib/pedidos.mjs` | Os textos que vão para a IA |
 | `escritorio/lib/ias.mjs` | Claude Code, Codex e Antigravity: argumentos e tradução |
+| `escritorio/lib/instalar.mjs` | Instala os programas que faltam, com o clique da pessoa |
 | `escritorio/lib/trabalhos.mjs` | Começa, acompanha e para cada trabalho |
 | `escritorio/lib/provas.mjs` | O que cada etapa do vídeo precisa provar |
 | `escritorio/lib/muros.mjs` | O que o estudo dos canais e o radar precisam provar |
@@ -38,6 +39,7 @@ Para o trabalho de verdade, use `npm run de-verdade`.
 - **Nunca pule as permissões da IA.** Nenhuma opção `--dangerously-*`, nem opcional.
 - **O escritório nunca publica, exporta o vídeo final nem apaga** arquivos da pessoa.
 - **O servidor só atende `127.0.0.1`** e confere a origem e a senha da sessão.
+- **Só se instala o que está na lista** do `instalar.mjs`, vindo do winget, do npm ou do site oficial com a impressão digital conferida.
 - **Programas são chamados com lista de argumentos**, nunca com texto colado no terminal.
 - **Um muro novo vem com teste**, mostrando o que passa e o que não passa.
 - **Texto da tela é para quem está começando.** Português simples, frase curta, sem jargão.

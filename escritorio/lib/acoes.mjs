@@ -5,6 +5,7 @@ import { spawn } from "node:child_process";
 import { mkdirSync, writeFileSync } from "node:fs";
 import { DO_DONO, IDS, PROJETO, RADAR, TECNICO, erro, lerEtapas } from "./base.mjs";
 import { abrirLogin } from "./ias.mjs";
+import { porNoLugar } from "./ferramentas.mjs";
 import { conferirAndamento, daAnalise, daEtapa, nomeDe } from "./pedidos.mjs";
 import { texto } from "./web.mjs";
 import { comecarVideo, fecharComOk, mandar, muroDasEtapas, oQueFalta, rodarRadar } from "./mandar.mjs";
@@ -231,6 +232,12 @@ export const ACOES = {
     })
       .on("error", () => {})
       .unref();
+    return { ok: true };
+  },
+  "/api/instalar": (b) => {
+    // só com clique, e só os programas da lista do escritório
+    if (ENSAIO) throw erro("No ensaio nada é instalado.", 403);
+    porNoLugar(Array.isArray(b.ids) ? b.ids.map(String) : [], iaAtual());
     return { ok: true };
   },
   "/api/entrar": () => {

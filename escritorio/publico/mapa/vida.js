@@ -140,7 +140,7 @@ const CONVITE = [
   ["Cinco pontos, rápido?", "Já vou."],
 ];
 const FINGE = [
-  ["finge que trabalha"],
+  ["estica os braços"],
   ["finge que lê", "livro_p"],
   ["joga paciência escondido", null, "duvida"],
   ["cochila sentado", null, "sono"],

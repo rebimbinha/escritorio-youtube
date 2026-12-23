@@ -26,6 +26,7 @@ import { carregar } from "./mapa/desenho.js";
 import { ajustar, montarMapa, pintarGente, quadro, vida } from "./mapa/palco.js";
 import { retrato } from "./paineis/topo.js";
 import { trocarIA } from "./paineis/ia.js";
+import { verProgramas } from "./paineis/programas.js";
 import { atualizar, ouvir } from "./ciclo.js";
 $("#b-ajuda").onclick = () => (G.aberto === "ajuda" ? fechar() : abrir("ajuda"));
 $("#b-quadro").onclick = () => (G.aberto === "producao" ? fechar() : abrir("producao"));
@@ -72,6 +73,8 @@ addEventListener("keydown", (e) => {
 });
 $("#b-estilo").onclick = faz(() => verEstilo());
 $("#b-ia").onclick = trocarIA;
+$("#b-programas").onclick = verProgramas;
+$("#b-programas").hidden = PERFIL.ensaio;
 $("#b-zero").onclick = () => mestre.recomecar();
 for (const b of document.querySelectorAll("#mais button"))
   b.addEventListener("click", () => ($("#mais").open = false));
@@ -118,7 +121,7 @@ function estreia() {
       el(
         "p",
         {},
-        `A seta mostra de quem é a vez. Comece por ${quemE(id)}: clique na pessoa e depois em “Pode começar”.`,
+        `A seta mostra de quem é a vez. Comece pel${quemE(id)}: clique na pessoa e depois em “Pode começar”.`,
       ),
       el(
         "div",

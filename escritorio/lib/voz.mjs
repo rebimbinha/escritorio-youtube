@@ -10,6 +10,7 @@ const casa = join(homedir(), "whisper.cpp"),
 const EXE = () =>
   acha([
     join(casa, "whisper-cli.exe"),
+    join(casa, "Release", "whisper-cli.exe"),
     join(casa, "build", "bin", "Release", "whisper-cli.exe"),
     join(casa, "build", "bin", "whisper-cli"),
   ]);
@@ -21,6 +22,7 @@ const MODELO = () =>
     ]),
   );
 export const ouvido = () => (EXE() && MODELO() ? { exe: EXE(), modelo: MODELO() } : null);
+export const ouvidoEm = () => ({ exe: EXE(), modelo: MODELO() });
 export const temOuvido = () => !!ouvido();
 let ocupado = false;
 export async function transcrever(som, pastaTmp, palavras = "") {
@@ -28,7 +30,7 @@ export async function transcrever(som, pastaTmp, palavras = "") {
     throw erro("O som não chegou direito. Tente de novo.");
   if (!temOuvido())
     throw erro(
-      "Falta instalar o Whisper, que é o meu ouvido. Por enquanto, clique no campo e aperte Windows + H: o próprio Windows escreve o que você fala.",
+      "Falta instalar o Whisper, que é o meu ouvido: ele está na lista de programas, no menu Mais. Por enquanto, clique no campo e aperte Windows + H: o próprio Windows escreve o que você fala.",
       501,
     );
   if (ocupado) throw erro("Ainda estou escrevendo a fala anterior. Um instante.", 409);

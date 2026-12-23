@@ -120,6 +120,7 @@ function tradutorDoAntigravity() {
 export const IAS = {
   claude: {
     nome: "Claude Code",
+    site: "https://claude.com/claude-code",
     pergunta: true, // pede licença na tela, um a um
     provaAbertos: true, // conta quais arquivos e páginas abriu
     achar() {
@@ -176,6 +177,7 @@ export const IAS = {
 
   codex: {
     nome: "Codex",
+    site: "https://developers.openai.com/codex/cli",
     pergunta: false,
     provaAbertos: false,
     achar() {
@@ -214,6 +216,7 @@ export const IAS = {
 
   antigravity: {
     nome: "Antigravity",
+    site: "https://antigravity.google",
     pergunta: false,
     provaAbertos: false,
     achar() {

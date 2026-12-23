@@ -8,27 +8,25 @@ Você escolhe o assunto, aprova, grava a voz e publica. O resto é com a equipe.
 
 Tudo roda no seu computador e é grátis. O uso da IA conta no seu plano, direto com a empresa dela.
 
-## Em que pé está
-
-- **Ensaio: pronto.** Você conhece o escritório inteiro sem conta, sem IA e sem gastar nada. A equipe só finge que trabalha.
-- **Trabalho de verdade: em teste.** A ligação com as três IAs foi testada com respostas simuladas. Ainda não fizemos um vídeo inteiro por aqui. Acompanhe de perto e conte o que quebrar.
-- Só no Windows, por enquanto.
-
 ## Começar
 
-Você precisa do Windows 10 ou 11 e do [Node.js](https://nodejs.org) 20 ou mais novo, que é grátis.
+Você precisa do Windows 10 ou 11 e de uma conta no Claude Code, no Codex ou no Antigravity.
 
-1. Clique em **Code** e em **Download ZIP**, aqui no GitHub. Depois extraia a pasta.
-2. Abra o arquivo `ABRIR-ESCRITORIO.bat`.
-3. Converse com o Mestre. Ele explica tudo desde o começo, e você pode responder por voz ou por texto.
+1. Clique em **Code** e em **Download ZIP**, aqui no GitHub.
+2. Clique com o botão direito no ZIP e escolha **Extrair tudo**.
+3. Abra o arquivo `ABRIR-ESCRITORIO.bat`.
 
-Gostou do ensaio? O `ABRIR-DE-VERDADE.bat` abre o escritório que trabalha mesmo.
+Pronto, o resto é dentro do escritório. O Mestre recebe você, instala com um clique os programas que faltam e monta o canal junto. Nada gasta do seu plano sem um clique seu.
+
+O Windows pode avisar que não conhece o arquivo, porque ele veio da internet. Clique em **Mais informações** e em **Executar assim mesmo**.
+
+> **Versão nova.** Ainda não fizemos um vídeo inteiro por aqui. Acompanhe de perto e [conte o que quebrar](https://github.com/rebimbinha/escritorio-youtube/issues).
 
 | Chegada | Canais de que você gosta | O seu estilo |
 | --- | --- | --- |
 | ![O Mestre recebe você](docs/imagens/chegada.jpg) | ![Os canais escolhidos](docs/imagens/referencias.jpg) | ![O estilo do canal](docs/imagens/estilo.jpg) |
 
-## Para trabalhar de verdade
+## O que a equipe usa
 
 | Programa | Para quê |
 | --- | --- |
@@ -40,7 +38,7 @@ Gostou do ensaio? O `ABRIR-DE-VERDADE.bat` abre o escritório que trabalha mesmo
 | HyperFrames | As letras animadas |
 | Audacity | Grava a sua voz (opcional) |
 
-O escritório mostra o que falta e nunca instala nada sozinho. Para mudar de IA, abra **Mais > Trocar a IA**.
+São todos gratuitos, menos o plano da IA. O escritório mostra o que falta e instala com o seu clique, nunca sozinho. Para mudar de IA, abra **Mais > Trocar a IA**.
 
 As três IAs não trabalham igual:
 
@@ -74,7 +72,7 @@ Aqui não vem estilo pronto. Você conta de quais canais gosta, o escritório es
 
 - O escritório só atende o seu próprio computador.
 - O que você fala no microfone vira texto no seu computador, com o Whisper. O som não é guardado.
-- No trabalho de verdade, a IA lê o que precisa para trabalhar, e isso passa pela empresa dela.
+- A IA lê o que precisa para trabalhar, e isso passa pela empresa dela.
 - O escritório entra no YouTube e em sites públicos sem a sua conta. Nunca pede nem guarda senha.
 - Nada é publicado, e o vídeo final só sai pelas suas mãos.
 - A pasta `meu-canal/` fica fora do Git: os seus vídeos e a sua voz não sobem por engano.

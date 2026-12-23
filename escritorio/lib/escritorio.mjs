@@ -137,7 +137,7 @@ export async function login(novo) {
 export const exigirLogin = async () => {
   if ((await login(true)) === false)
     throw erro(
-      `Falta entrar na sua conta do ${IAS[iaAtual()].nome}. Clique em Entrar, no aviso do topo, e depois mande de novo.`,
+      `Falta entrar na sua conta do ${IAS[iaAtual()].nome}. Clique em Entrar na conta, na lista de programas da equipe, e depois mande de novo.`,
       401,
     );
 };

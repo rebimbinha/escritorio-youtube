@@ -42,7 +42,7 @@ export function escolhaDaIA(ao = () => {}) {
               el(
                 "small",
                 {},
-                "Não achei neste computador. ",
+                "Ainda não está neste computador. Eu instalo na lista de programas. ",
                 el("a", { href: SITE[ia.id], target: "_blank", rel: "noreferrer" }, "Site oficial"),
               ),
           ),

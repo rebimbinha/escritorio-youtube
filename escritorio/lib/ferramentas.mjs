@@ -1,8 +1,9 @@
-// O que o computador tem e o que falta. Só olha: não instala nem muda nada.
+// Os programas que a equipe usa: o que este computador já tem e o que falta. Quem instala é o instalar.mjs.
 import { existsSync } from "node:fs";
-import { homedir } from "node:os";
 import { delimiter, join } from "node:path";
 import { IAS } from "./ias.mjs";
+import { instalar, situacao } from "./instalar.mjs";
+import { temOuvido } from "./voz.mjs";
 const noCaminho = (n) =>
   (process.env.PATH || "")
     .split(delimiter)
@@ -21,6 +22,7 @@ export const FERRAMENTAS = [
     nome: "FilmCraft",
     papel: "A mesa de edição",
     faz: "É onde o vídeo é montado e onde você assiste.",
+    site: "https://getartcraft.com/apps/filmcraft",
     tem: () => existsSync(join(pf, "FilmCraft", "filmcraft.exe")),
   },
   {
@@ -28,6 +30,7 @@ export const FERRAMENTAS = [
     nome: "HyperFrames",
     papel: "As letras animadas",
     faz: "Desenha tudo que se mexe na tela.",
+    site: "https://hyperframes.heygen.com",
     tem: () => noCaminho("hyperframes"),
   },
   {
@@ -35,6 +38,7 @@ export const FERRAMENTAS = [
     nome: "FFmpeg",
     papel: "O conversor",
     faz: "Abre e junta qualquer arquivo de vídeo ou som.",
+    site: "https://ffmpeg.org/download.html",
     tem: () => noCaminho("ffmpeg"),
   },
   {
@@ -42,6 +46,7 @@ export const FERRAMENTAS = [
     nome: "yt-dlp",
     papel: "A busca",
     faz: "Acha os canais de que você gosta e traz os vídeos para estudar.",
+    site: "https://github.com/yt-dlp/yt-dlp",
     tem: () => noCaminho("yt-dlp"),
   },
   {
@@ -49,19 +54,29 @@ export const FERRAMENTAS = [
     nome: "Whisper",
     papel: "O ouvido",
     faz: "Escuta a sua gravação e escreve o que você falou.",
-    tem: () => existsSync(join(homedir(), "whisper.cpp", "whisper-cli.exe")) || noCaminho("whisper"),
+    site: "https://github.com/ggml-org/whisper.cpp/releases/tag/v1.9.2",
+    tem: temOuvido,
   },
   {
     id: "gravador",
     nome: "Audacity",
     papel: "O gravador",
     faz: "Grava a sua voz com o microfone.",
+    site: "https://www.audacityteam.org/download/",
     tem: () => existsSync(join(pf, "Audacity", "Audacity.exe")),
   },
 ];
+const receita = (f, ia) => (f.id === "ia" ? ia : f.id);
 export const conferir = (fingir, ia) =>
   FERRAMENTAS.map(({ tem, ...f }) => ({
     ...f,
     nome: f.id === "ia" ? IAS[ia].nome : f.nome,
+    site: f.id === "ia" ? IAS[ia].site : f.site,
     tem: fingir ? false : tem(ia),
+    ...(({ indo, fase, erro }) => ({ indo, fase, erro }))(situacao(receita(f, ia)) || {}),
   }));
+/** Só o que falta e a pessoa pediu com um clique. */
+export function porNoLugar(ids, ia) {
+  for (const f of FERRAMENTAS)
+    if (ids.includes(f.id) && !f.tem(ia)) instalar(receita(f, ia), () => f.tem(ia));
+}

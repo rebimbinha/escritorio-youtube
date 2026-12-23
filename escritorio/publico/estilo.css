@@ -2994,6 +2994,20 @@ kbd {
   background: #b59c74;
   box-shadow: none;
 }
+.programas {
+  display: grid;
+  gap: 18px;
+}
+.programas .forte {
+  justify-self: start;
+}
+.programas .nota {
+  margin: 0;
+}
+.caixas-de-ferramenta .nao-deu {
+  margin-top: 4px;
+  color: #9b2c1c;
+}
 .caixas-de-ferramenta strong {
   font-weight: 600;
   color: var(--tinta);

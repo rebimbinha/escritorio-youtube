@@ -49,6 +49,9 @@ test("sem a senha da página, ninguém lê nem manda nada", async () => {
   assert.equal((await pede("/api/tema", { titulo: "x" }, { "X-Estudio": "errada" })).status, 403);
   assert.equal((await pede("/api/tema", { titulo: "x" }, { Origin: "https://outro.site" })).status, 403);
 });
+test("no ensaio nada é instalado", async () => {
+  assert.equal((await pede("/api/instalar", { ids: ["conversor"] })).status, 403);
+});
 test("não entrega arquivo de fora da pasta da página", async () => {
   for (const c of ["/..%2fservidor.mjs", "/assets/..%2f..%2fLICENSE", "/%2e%2e/servidor.mjs"])
     assert.equal((await fetch(URL_ + c)).status, 404, c);
