@@ -1,0 +1,16 @@
+{
+  "name": "escritorio-youtube",
+  "version": "0.1.0",
+  "description": "Um escritório de joguinho para quem quer começar um canal no YouTube.",
+  "private": true,
+  "type": "module",
+  "license": "MIT",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "start": "node escritorio/servidor.mjs --ensaio --abrir",
+    "de-verdade": "node escritorio/servidor.mjs --abrir",
+    "test": "node --test testes/regras.test.mjs testes/provas.test.mjs testes/ias.test.mjs testes/servidor.test.mjs"
+  }
+}

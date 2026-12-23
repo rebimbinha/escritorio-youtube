@@ -1,0 +1,11 @@
+# o que é de cada pessoa nunca vai para o GitHub
+meu-canal/
+ensaio/
+ensaios-guardados/
+teste-interno/
+teste-automatico/
+
+node_modules/
+*.log
+.DS_Store
+Thumbs.db

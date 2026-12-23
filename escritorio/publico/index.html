@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta name="estudio" content="{{SENHA}}" />
+    <title>Meu escritório</title>
+    <link rel="icon" href="/assets/icone.png" />
+    <link rel="stylesheet" href="/estilo.css" />
+  </head>
+  <body class="chegando">
+    <header>
+      <h1 id="marca">Seu escritório</h1>
+      <button id="video" title="Trocar de vídeo"></button>
+      <span id="outros"></span>
+      <span id="modo" title="A equipe finge que trabalha. A IA não é usada e nada é gasto." hidden
+        >Ensaio</span
+      >
+      <nav>
+        <button id="b-quadro">Vídeos</button>
+        <button id="b-arquivo">Meu canal</button>
+        <button id="b-canal">Números</button>
+        <button id="b-ajuda">Ajuda</button>
+        <details id="mais">
+          <summary>Mais</summary>
+          <div>
+            <button id="b-relatorio">O que cada um fez</button>
+            <button id="b-estilo">Rever o meu estilo</button>
+            <button id="b-ia">Trocar a IA</button>
+            <button id="b-musica" aria-pressed="true">Música</button>
+            <button id="b-som" aria-pressed="true">Efeitos de som</button>
+            <button id="b-zero" hidden>Começar o ensaio do zero</button>
+            <button id="b-fechar">Fechar o escritório</button>
+          </div>
+        </details>
+      </nav>
+    </header>
+    <ol id="trilho" aria-label="Equipe, na ordem do trabalho"></ol>
+    <div id="aviso-topo" role="alert" hidden></div>
+    <main>
+      <div id="rolagem">
+        <div id="mapa">
+          <canvas id="tela" aria-hidden="true"></canvas>
+          <div id="gente"></div>
+        </div>
+      </div>
+      <div id="cantos">
+        <div id="entrega" role="status" hidden></div>
+        <div id="sugestao" role="status" hidden></div>
+      </div>
+      <aside id="painel" aria-label="Detalhes" hidden></aside>
+      <section id="mestre" aria-label="Conversa com o Mestre" hidden></section>
+      <div id="mural" role="region" aria-label="Relatório" hidden></div>
+    </main>
+    <footer>
+      <button id="chefe" aria-label="Falar com o Mestre"></button>
+      <div id="fala" role="status"></div>
+      <form id="conversa"></form>
+    </footer>
+    <dialog id="visor" aria-label="Ver arquivo"></dialog>
+    <dialog id="aviso"></dialog>
+    <div id="recados" role="alert"></div>
+    <script type="module" src="/jogo.js"></script>
+  </body>
+</html>

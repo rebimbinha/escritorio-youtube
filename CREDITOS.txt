@@ -1,0 +1,24 @@
+CRÉDITOS
+
+Bonecos (escritorio/assets/bonecos)
+  Liberated Pixel Cup (LPC), montados com peças do Universal LPC Spritesheet Character Generator:
+  https://github.com/LiberatedPixelCup/Universal-LPC-Spritesheet-Character-Generator
+  Só foram usadas peças CC0, CC BY e OGA-BY. Autores, licença e link de cada peça: escritorio/assets/bonecos/CREDITOS-BONECOS.csv
+  Alterações: peças combinadas, recoloridas, recortadas e reunidas em folhas de animação.
+
+Músicas (escritorio/assets/musica)
+  Todas são de Scott Buckley, licença CC BY 4.0: https://creativecommons.org/licenses/by/4.0/
+  'Home Was You' by Scott Buckley - released under CC-BY 4.0. www.scottbuckley.com.au
+  'With These Hands' by Scott Buckley - released under CC-BY 4.0. www.scottbuckley.com.au
+  'Memories Of Stone' by Scott Buckley - released under CC-BY 4.0. www.scottbuckley.com.au
+  'Penumbra' by Scott Buckley - released under CC-BY 4.0. www.scottbuckley.com.au
+  'Unraveling' by Scott Buckley - released under CC-BY 4.0. www.scottbuckley.com.au
+  Alterações: convertidas, volume igualado, entrada e saída suavizadas.
+  Fazem parte do escritório. Não envie a serviços de música nem ao Content ID.
+  Regras do autor: https://www.scottbuckley.com.au/library/using-this-music/
+
+Sons (escritorio/assets/sons)
+  Teclas, folha e copo: Kenney, www.kenney.nl, CC0. Os demais: CC0, recortados.
+  Bolinha, placar, fliperama, café, lareira e melodias de aviso: feitos por código para este projeto.
+
+Móveis, paredes, telas, filminho da aula e melodias: feitos por código para este projeto.

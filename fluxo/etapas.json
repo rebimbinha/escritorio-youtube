@@ -1,0 +1,104 @@
+{
+  "etapas": [
+    {
+      "id": "pauta",
+      "nome": "Assunto",
+      "le": ["meu-canal/estilo.md"],
+      "entrega": ["meu-canal/videos/{video}/pauta.md"],
+      "confere": ["o assunto combina com o canal", "tem fonte de verdade"],
+      "aprovacao": true
+    },
+    {
+      "id": "inserts",
+      "nome": "Imagens de apoio",
+      "le": ["pauta.md"],
+      "entrega": ["meu-canal/videos/{video}/imagens.md"],
+      "confere": ["cada imagem prova o que está sendo dito"],
+      "aprovacao": false
+    },
+    {
+      "id": "roteiro",
+      "nome": "Roteiro",
+      "le": ["pauta.md", "imagens.md", "meu-canal/estilo.md"],
+      "entrega": ["meu-canal/videos/{video}/roteiro.txt"],
+      "confere": ["fatos com fonte", "jeito de falar do canal"],
+      "aprovacao": true
+    },
+    {
+      "id": "narracao",
+      "nome": "Gravação",
+      "le": ["roteiro.txt"],
+      "entrega": ["meu-canal/videos/{video}/voz/*.wav"],
+      "confere": [],
+      "aprovacao": false
+    },
+    {
+      "id": "encaixe",
+      "nome": "Conferência da voz",
+      "le": ["voz/", "roteiro.txt"],
+      "entrega": ["meu-canal/videos/{video}/voz-e-roteiro.md"],
+      "confere": ["o que mudou, sobrou ou faltou"],
+      "aprovacao": false
+    },
+    {
+      "id": "montagem",
+      "nome": "Cortes",
+      "le": ["voz/", "imagens.md", "meu-canal/estilo.md"],
+      "entrega": ["meu-canal/videos/{video}/projeto.md"],
+      "confere": ["nenhum buraco preto", "nenhuma palavra cortada"],
+      "aprovacao": false
+    },
+    {
+      "id": "motion",
+      "nome": "Animações",
+      "le": ["projeto", "meu-canal/estilo.md"],
+      "entrega": ["meu-canal/videos/{video}/animacoes.md"],
+      "confere": ["cores e letras do canal"],
+      "aprovacao": false
+    },
+    {
+      "id": "personagem",
+      "nome": "Personagem",
+      "le": ["projeto", "voz/"],
+      "entrega": ["meu-canal/videos/{video}/personagem.md"],
+      "confere": ["a boca bate com a voz"],
+      "aprovacao": false
+    },
+    {
+      "id": "som",
+      "nome": "Som",
+      "le": ["projeto", "meu-canal/estilo.md"],
+      "entrega": ["meu-canal/videos/{video}/som.md"],
+      "confere": ["a música nunca cobre a fala"],
+      "aprovacao": true
+    },
+    {
+      "id": "thumb",
+      "nome": "Capa e título",
+      "le": ["pauta.md", "meu-canal/estilo.md"],
+      "entrega": [
+        "meu-canal/videos/{video}/capas/*.png",
+        "meu-canal/videos/{video}/titulos.md",
+        "meu-canal/videos/{video}/descricao.txt"
+      ],
+      "confere": ["dá para ler no celular"],
+      "aprovacao": true
+    },
+    {
+      "id": "publicacao",
+      "nome": "Publicação",
+      "le": ["projeto", "titulos.md"],
+      "entrega": ["meu-canal/videos/{video}/final/*.mp4"],
+      "confere": [],
+      "aprovacao": false
+    },
+    {
+      "id": "depois",
+      "nome": "Resultados",
+      "le": ["os números do YouTube Studio"],
+      "entrega": ["meu-canal/videos/{video}/aprendizados.md"],
+      "confere": [],
+      "aprovacao": true
+    }
+  ]
+}
